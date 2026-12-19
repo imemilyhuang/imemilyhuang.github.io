@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emily Huang</title>
+<meta name="description" content="Emily Huang. I study Business, CS, &amp; HCI at WashU and build useful software products.">
+<meta property="og:title" content="Emily Huang">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23FFFFFF'/><rect x='4' y='4' width='8' height='8' fill='%235E7F2A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Iosevka+Charon+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #1C2619;
+    --dust: #3E4939;
+    --dim: #66705F;
+    --hair: rgba(28, 38, 25, 0.14);
+    --matcha: #5E7F2A;
+    --whisk: #E6F09A;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'Iosevka Charon Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.7 var(--mono); -webkit-font-smoothing: antialiased;
+    padding: 64px 24px 56px;
+  }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--hair); }
+  a:hover { color: var(--matcha); border-color: var(--matcha); }
+  :focus-visible { outline: 1px solid var(--matcha); outline-offset: 3px; }
+  ::selection { background: var(--whisk); color: var(--ink); }
+
+  main { max-width: 640px; margin: 0 auto; }
+
+  /* intro */
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .matcha { width: 118px; height: auto; flex: none; margin-bottom: -10px; }
+  h1 { font: 600 52px/1 var(--serif); letter-spacing: -.03em; }
+  .lede { color: var(--dust); margin-top: 18px; max-width: 52ch; }
+
+
+  /* sections */
+  section { margin-top: 64px; }
+  h2 {
+    font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+    display: flex; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--hair);
+  }
+  h2::before { content: ""; width: 7px; height: 7px; background: var(--matcha); align-self: center; }
+
+  .item { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .sticker { width: 50px; height: 50px; margin-top: -4px; }
+  .item .co { font: 600 19px/1.3 var(--serif); color: var(--ink); }
+  .item .role { font-size: 13px; color: var(--dim); margin-top: 2px; }
+  .item p { color: var(--dust); margin-top: 6px; }
+
+
+  .plain { color: var(--dust); padding-top: 14px; }
+  .plain a { font-weight: 700; }
+
+  footer {
+    margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--hair);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    font-size: 13px; color: var(--dust);
+  }
+  footer .reach { display: flex; flex-direction: column; gap: 4px; }
+  footer .links { display: flex; gap: 18px; }
+  footer .cities { font-size: 11px; letter-spacing: .14em; padding-top: 2px; white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    body { padding: 40px 18px 44px; }
+    h1 { font-size: 40px; }
+    .intro { position: relative; display: block; }
+    .intro h1 { padding-right: 64px; }
+    .matcha { position: absolute; right: 0; top: -16px; width: 60px; margin: 0; }
+    footer { flex-direction: column-reverse; gap: 12px; }
+    .item { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+    .sticker { width: 40px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="washi-s" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#CFE08A"/><rect width="2" height="5" fill="#BCD06C"/>
+    </pattern>
+  </defs>
+</svg>
+
+
+  <header class="intro">
+    <div>
+      <h1>Emily Huang</h1>
+      <p class="lede">I study Business, CS, and HCI at WashU. Interested in working with data/AI and building and deploying useful software products.</p>
+    </div>
+    <svg class="matcha" viewBox="0 0 140 176" role="img" aria-label="An iced oat milk matcha, cut out of paper and taped down with washi tape">
+      <defs>
+        <clipPath id="cup"><path d="M36 44 L43 150 Q44 156 50 156 L90 156 Q96 156 97 150 L104 44 Z"/></clipPath>
+      </defs>
+      <g transform="rotate(-4 70 90)">
+        <path d="M16 22 L123 19 L126 61 L124 112 L127 160 L19 163 L15 118 L17 70 Z" fill="#EEF2E1"/>
+        <g clip-path="url(#cup)">
+          <rect x="30" y="40" width="80" height="120" fill="#FAFBF5"/>
+          <rect x="30" y="60" width="80" height="100" fill="#EFE7D3"/>
+          <path d="M30 104 C 48 94, 60 112, 76 100 S 100 94, 110 102 L110 160 L30 160 Z" fill="#A3BF55"/>
+          <path d="M30 118 C 50 110, 64 126, 82 116 S 104 112, 110 118 L110 160 L30 160 Z" fill="#6F9132"/>
+          <path d="M53 103 C 56 92, 50 84, 57 74 L61 75 C 55 85, 61 93, 58 104 Z" fill="#A3BF55" opacity=".6"/>
+          <rect x="46" y="50" width="20" height="18" rx="3.5" fill="#FFFFFF" opacity=".9" transform="rotate(-12 56 59)"/>
+          <rect x="69" y="55" width="19" height="17" rx="3.5" fill="#FFFFFF" opacity=".85" transform="rotate(10 78 63)"/>
+          <rect x="57" y="71" width="16" height="14" rx="3" fill="#FFFFFF" opacity=".7" transform="rotate(-5 65 78)"/>
+          <rect x="41" y="56" width="4" height="88" rx="2" fill="#FFFFFF" opacity=".75"/>
+        </g>
+        <rect x="32" y="40" width="76" height="6" rx="1.5" fill="#E0E6D0"/>
+        <rect x="86" y="10" width="7" height="146" rx="3.5" fill="#5E7F2A" transform="rotate(7 89 83)"/>
+      </g>
+      <path d="M34 6 L38 9 L36 12 L40 15 L37 18 L41 21 L39 24 L100 31 L98 28 L102 25 L99 22 L103 19 L100 16 L104 13 L42 2 Z" fill="url(#washi-s)" opacity=".88" transform="rotate(4 70 15)"/>
+      <path d="M96 150 L99 153 L96 156 L100 159 L97 162 L100 165 L130 152 L127 149 L130 146 L126 143 L129 140 L126 137 Z" fill="url(#washi-s)" opacity=".82"/>
+    </svg>
+  </header>
+
+  <section>
+    <h2>Currently</h2>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(-4 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#EEF2E1"/><path d="M12 38 L14 31 Q16 27 21 26 L27 22 Q30 20 35 20 L40 21 Q44 22 47 27 L49 30 Q50 32 50 35 L50 38 Q50 40 48 40 L14 40 Q12 40 12 38 Z" fill="#8FB043"/>
+          <path d="M25 27 L29 23.5 Q31 22.6 34 22.6 L38 23.2 Q41 24 43 27 Z" fill="#FAFBF5"/>
+          <rect x="33" y="22.5" width="1.6" height="5" fill="#8FB043"/>
+          <circle cx="20" cy="40" r="4.6" fill="#1C2619"/><circle cx="20" cy="40" r="1.7" fill="#EEF2E1"/>
+          <circle cx="42" cy="40" r="4.6" fill="#1C2619"/><circle cx="42" cy="40" r="1.7" fill="#EEF2E1"/>
+          <rect x="45.5" y="30" width="3" height="2" rx="1" fill="#F2E3A0"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(-6 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">Tesla</h3>
+        <div class="role">Data Engineer Intern on the Demand Planning team</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Past experience</h2>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(3 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#F3EDDF"/><path d="M13 41 C11 33,17 24,27 22 C37 20,48 25,48 35 C48 43,40 46,30 46 C20 46,14 45,13 41 Z" fill="#7E857B"/>
+          <path d="M19 31 C21 26,28 24,33 25 C27 27,23 30,21 35 Z" fill="#A3A99F"/>
+          <path d="M36 38 C40 37,43 34,44 31 C45 36,42 40,37 41 Z" fill="#646B61"/>
+          <circle cx="27" cy="38" r="1" fill="#5A6157"/><circle cx="33" cy="33" r=".8" fill="#5A6157"/><circle cx="23" cy="42" r=".8" fill="#5A6157"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(5 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">BlackRock</h3>
+        <div class="role">Forward Deployed Engineer Intern on the <a href="https://www.blackrock.com/aladdin/products/aladdin-wealth" target="_blank" rel="noopener">Aladdin Wealth Technology team</a></div>
+      <p>Delivered enterprise risk and portfolio analytics platform to clients with $1T+ AUM. Built AI assistant to answer questions on Aladdin risk methodology.</p>
+      </div>
+    </div>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(-3 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#EEF2E1"/><ellipse cx="29" cy="35" rx="15" ry="11" fill="#EFB4AC"/>
+          <path d="M19 27 L21 20 L26 25 Z" fill="#E59B92"/>
+          <ellipse cx="44" cy="35" rx="4" ry="3.6" fill="#E59B92"/>
+          <circle cx="43" cy="34.3" r=".8" fill="#9C5A52"/><circle cx="45.2" cy="34.3" r=".8" fill="#9C5A52"/>
+          <circle cx="36" cy="30.5" r="1.1" fill="#1C2619"/>
+          <rect x="18" y="43" width="4" height="5" rx="1" fill="#E59B92"/><rect x="33" y="43" width="4" height="5" rx="1" fill="#E59B92"/>
+          <rect x="24" y="25" width="8" height="1.8" rx=".9" fill="#9C5A52"/>
+          <circle cx="28" cy="17" r="5" fill="#E2C25B"/><circle cx="28" cy="17" r="3" fill="#EDD585"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(-6 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">Gusto</h3>
+        <div class="role">Software Engineer Intern on the <a href="https://gusto.com/product/payroll" target="_blank" rel="noopener">Payroll Platform team</a></div>
+      <p>Built full-stack tool to manage payroll inputs history across 500K+ SMB customers.</p>
+      </div>
+    </div>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(4 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#F3EDDF"/><rect x="14" y="34" width="6" height="10" rx="1" fill="#A3BF55"/>
+          <rect x="23" y="27" width="6" height="17" rx="1" fill="#6F9132"/>
+          <rect x="32" y="31" width="6" height="13" rx="1" fill="#A3BF55"/>
+          <rect x="41" y="20" width="6" height="24" rx="1" fill="#6F9132"/>
+          <rect x="12" y="44" width="37" height="1.6" fill="#1C2619"/>
+          <circle cx="17" cy="27" r="1.6" fill="#1C2619"/><circle cx="26" cy="21" r="1.6" fill="#1C2619"/><circle cx="35" cy="24" r="1.6" fill="#1C2619"/><circle cx="44" cy="14" r="1.6" fill="#1C2619"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(-4 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">Ariel Premium Supply</h3>
+        <div class="role">Software Engineer Intern on the Business Solutions team</div>
+      <p>Developed interactive analytics dashboards and models to forecast production capacity and order volume.</p>
+      </div>
+    </div>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(-5 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#EEF2E1"/><circle cx="20" cy="24" r="5.5" fill="#B98A5E"/><circle cx="40" cy="24" r="5.5" fill="#B98A5E"/>
+          <circle cx="20" cy="24" r="2.8" fill="#DDBA93"/><circle cx="40" cy="24" r="2.8" fill="#DDBA93"/>
+          <circle cx="30" cy="35" r="13" fill="#B98A5E"/>
+          <ellipse cx="30" cy="40" rx="6.5" ry="5" fill="#DDBA93"/>
+          <ellipse cx="30" cy="37.5" rx="2.4" ry="1.7" fill="#1C2619"/>
+          <circle cx="25" cy="32" r="1.2" fill="#1C2619"/><circle cx="35" cy="32" r="1.2" fill="#1C2619"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(6 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">Bear Studios</h3>
+        <div class="role">Partner &amp; Consultant in the <a href="https://www.bearstudios.org/" target="_blank" rel="noopener">Technology vertical</a></div>
+      <p>Led development of apps and websites, and advised startups and local businesses on technology strategy.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>School</h2>
+    <div class="item">
+      <svg class="sticker" viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(3 30 30)"><path d="M7 9 L52 7 L54 30 L53 52 L8 54 L6 31 Z" fill="#F3EDDF"/><path d="M20 32 L20 40 Q30 45 40 40 L40 32 L30 36 Z" fill="#33402E"/>
+          <path d="M30 21 L49 28.5 L30 36 L11 28.5 Z" fill="#1C2619"/>
+          <circle cx="30" cy="28.5" r="1.6" fill="#8FB043"/>
+          <path d="M30 28.5 L43 31 L43 41" fill="none" stroke="#8FB043" stroke-width="1.3"/>
+          <rect x="41.5" y="40" width="3" height="6" rx="1" fill="#8FB043"/></g>
+        <path d="M18 3 L20 5 L18 7 L20 9 L18 11 L42 13 L40 11 L42 9 L40 7 L42 5 L40 3 L20 1 Z" fill="url(#washi-s)" opacity=".85" transform="rotate(-5 30 7)"/>
+      </svg>
+      <div class="body">
+      <h3 class="co">Washington University in St. Louis</h3>
+        <div class="role">B.S. in Business &amp; Computer Science, Minor in Human-Computer Interaction</div>
+      <p>TA for Data Structures &amp; Algorithms, Intro to CS, Intro to Data Science, and Organizational Behavior within the Firm</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Otherwise</h2>
+    <p class="plain">I like digital cameras, matcha lattes, baking, violin, and tabletop strategy games. I also rank restaurants on <a href="https://beliapp.co/app/imemilyhuang" target="_blank" rel="noopener">Beli</a> and listen to music on <a href="https://open.spotify.com/user/8rg2y3xa5o08vu75njb0q4kiv" target="_blank" rel="noopener">Spotify</a>!</p>
+  </section>
+
+  <footer>
+    <div class="reach">
+      <span>Reach me at <a href="mailto:emilyhuang405@gmail.com">emilyhuang405@gmail.com</a></span>
+      <span class="links"><a href="https://www.linkedin.com/in/imemilyhuang/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/imemilyhuang" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/imemilyhuang/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+    <span class="cities">STL · SF · NYC</span>
+  </footer>
+
+</main>
+</body>
+</html>
