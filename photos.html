@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camera roll · Emily Huang</title>
+<meta name="description" content="Photos by Emily Huang from China, Hong Kong, New York, San Francisco, Chicago, St. Louis, Los Angeles, and beyond.">
+<link rel="canonical" href="https://imemilyhuang.github.io/photos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camera roll · Emily Huang">
+<meta property="og:description" content="Photos by Emily Huang from China, Hong Kong, New York, San Francisco, Chicago, St. Louis, Los Angeles, and beyond.">
+<meta property="og:url" content="https://imemilyhuang.github.io/photos.html">
+<meta property="og:image" content="https://imemilyhuang.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emily Huang's handwritten signature">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Camera roll · Emily Huang">
+<meta name="twitter:description" content="Photos by Emily Huang from China, Hong Kong, New York, San Francisco, Chicago, St. Louis, Los Angeles, and beyond.">
+<meta name="twitter:image" content="https://imemilyhuang.github.io/og-image.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #1A1A1A;
+    --dust: #404040;
+    --dim: #6B6B6B;
+    --hair: rgba(0, 0, 0, 0.13);
+    --mark: #1A1A1A;
+    --select: #E4E4E4;
+    --mono: 'Iosevka Charon Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.7 var(--mono); -webkit-font-smoothing: antialiased;
+    padding: 64px 24px 56px;
+  }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0, 0, 0, 0.35); }
+  a:hover { color: var(--ink); border-color: var(--ink); }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: var(--select); color: var(--ink); }
+
+  main { max-width: 640px; margin: 0 auto; }
+
+  /* intro */
+  .sig { color: var(--ink); line-height: 0; }
+  .sig svg { width: 330px; max-width: 100%; height: auto; display: block; margin-left: -4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+  /* page header */
+  .photos-page { position: relative; }
+  .home-arrow { position: absolute; top: -40px; left: 0; border: 0; font: 500 12px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  .home-arrow:hover { color: var(--ink); }
+  .sig-link { display: block; width: fit-content; border: 0; }
+  .sig-link .sig svg { max-width: none; }
+
+  /* camera roll */
+  section { margin-top: 64px; }
+  .page-h {
+    font: 500 12px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+    display: flex; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--hair);
+  }
+  .page-h::before { content: ""; width: 7px; height: 7px; background: var(--mark); align-self: center; }
+  .snaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; padding-top: 20px; }
+  .snap { margin: 0; }
+  .grain { position: relative; display: block; }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px; mix-blend-mode: overlay; opacity: .12; }
+  .snap img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .snap figcaption { font-size: 12px; color: var(--dim); margin-top: 8px; line-height: 1.4; }
+  .plain { color: var(--dust); padding-top: 20px; }
+
+
+  /* viewer */
+  .snap { cursor: zoom-in; }
+  .snap:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .viewer { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; color: var(--ink); }
+  .viewer::backdrop { background: #FFFFFF; }
+  .viewer-inner { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 20px 32px; }
+  .viewer img { display: block; max-width: min(92vw, 1000px); max-height: calc(100vh - 150px); width: auto; height: auto; object-fit: contain; }
+  .viewer-cap { font-size: 13px; color: var(--dim); text-align: center; }
+  .viewer-nav { display: flex; gap: 28px; }
+  .viewer button { font: 500 12px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); background: none; border: 0; cursor: pointer; padding: 6px 4px; }
+  .viewer button:hover { color: var(--ink); }
+  .viewer .close { position: absolute; top: 18px; right: 22px; }
+
+  footer {
+    margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--hair);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    font-size: 13px; color: var(--dust);
+  }
+  footer .reach { display: flex; flex-direction: column; gap: 4px; }
+  footer .links { display: flex; gap: 18px; }
+  footer .cities { font-size: 11px; letter-spacing: .14em; padding-top: 2px; white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    body { padding: 40px 18px 44px; }
+    .sig svg { width: 230px; }
+    .home-arrow { top: -30px; }
+    .snaps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; }
+    .snap figcaption { font-size: 11px; margin-top: 6px; line-height: 1.3; }
+    footer { flex-direction: column-reverse; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="photos-page">
+  <a class="home-arrow" href="index.html">← Back to home</a>
+
+  <a class="sig-link" href="index.html" aria-label="Emily Huang, home"><div class="sig"><span class="sr-only">Emily Huang</span><svg viewBox="0 0 2693 684" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M985.6 677.9C963.1 674.6 941 664 926.5 649.5C911.8 634.8 905.8 620.6 905.6 600.5C905.4 563.9 928.9 531 999.5 469.5C1012.7 458 1030.7 442.1 1039.6 434.3L1055.7 420L1055.4 415.2C1051.2 358.2 1044.6 313.5 1033.9 270.5C1029.9 254.3 1013.1 193.1 1012.3 191.7C1012.1 191.3 1007.6 196.9 1002.3 204.2C989.6 221.9 984 228.7 972.4 240.3C954.2 258.6 941 266.5 928.5 266.5C924.6 266.5 920.4 266.2 919 265.8C916.7 265.1 916.2 265.6 913 271.7C908 281.2 895.3 300.4 889 308C876.1 323.7 863.7 333.9 849.2 340.8C841.8 344.4 841.1 344.5 830.5 344.5C817.3 344.5 811.6 342.3 801.9 333.3C784.3 316.9 776.1 287 774.4 231.8L773.7 211.2L765.2 223.8C760.6 230.8 751 244.2 744 253.5C714.5 292.8 696.6 311.1 679.3 319.7C671.2 323.7 659 325.2 651.4 323.1C645 321.4 635.6 314.7 630.5 308.3C621.7 297.3 610.8 271.8 605.5 250.2C604.6 246.3 603.5 243 603.1 243C602.8 243 599.7 247.4 596.2 252.9C569.2 295.4 550.1 310.7 533.4 303.1C521.2 297.5 516.3 282.5 511.9 235.7C510.7 223.3 510.6 222.9 509 225C506.3 228.5 489.8 254.6 475.7 277.4C458.5 305.4 456.2 308.7 449.3 315.1C442.5 321.4 437 323.5 430.6 322.5C413.5 319.6 407.9 306.8 400.5 253C398.5 239 396.7 226.4 396.4 225.1C396 223.1 394.8 224.4 388.3 234.1C375.9 252.9 363.7 269.9 351.9 285.1C345.8 293 337.5 304.4 333.5 310.5C329.5 316.6 325.1 322.5 323.8 323.6C313.2 333.3 298.7 329.3 294.9 315.7C294 312.5 294 308 294.9 296.5C298.1 258 299 243.9 299.6 222.9C300.1 208.3 299.9 199.7 299.3 198.6C297.2 194.9 281.2 221.8 268.5 250.5C250.6 290.6 242.6 303.8 225.5 321.8C187.6 361.6 144.2 383.6 117.2 376.6C106.3 373.8 100.1 370.2 91.5 361.5C78 348.1 68.9 326.9 65.3 300.5L63.6 288.5L53.1 288.4C32.2 288.2 14 283 8.9 275.9C6.6 272.6 5.4 265.7 6.4 261.5C6.8 260.1 8.7 257.2 10.6 255C16.7 248.2 25.1 247.4 35 252.6C39.1 254.8 41.7 255.2 51.3 255.7C58.6 256.1 62.9 255.9 63.3 255.3C63.7 254.7 64.6 249.4 65.5 243.6C73.5 186.3 96.4 145 126.8 132.8C135.8 129.3 152.4 129.5 160.1 133.3C171.3 138.8 181.2 152.2 184.1 165.7C187.1 180.2 183.3 211.4 176.7 226.1C168.1 245.4 142.2 265 106.9 279L96.2 283.2L96.6 287.3C98.5 305.8 102.6 320.7 108.5 330.5C113.1 338.1 115.5 340.7 120.4 343.2C134.6 350.5 167 333.8 197 304C215.1 285.9 220.8 276.9 237.5 239.5C257.3 195 276.3 167.5 292.4 159.9C302.8 155 313.5 156.2 320.8 163.3C330.9 172.9 333.8 191.5 332 233.4C331.4 246.5 331.1 257.4 331.3 257.6C331.9 258.2 349.2 233.7 365.8 209C380.9 186.3 386.4 179.9 393.9 176.1C400.4 172.7 407.9 173.6 415.2 178.6C422.9 184 425.1 192.4 432 242.1C434.2 258.4 436.4 272.9 436.8 274.3C437.4 276.7 438.4 275.4 447.5 260.7C490.1 191.4 500.3 179.1 514.9 179C528 179 535.9 186.9 540.5 204.5C541.3 207.8 543.3 222.1 544.9 236.3C546.5 250.5 548 262.4 548.3 262.6C549.3 263.6 564.2 242.5 579 218.9C588.1 204.4 596.6 198 606.5 198C621.8 198 627.5 206.4 637.8 244C644.1 266.7 650.8 282.2 657.5 289.2C660.6 292.5 660 292.5 665.4 289.9C687.6 279.5 746.6 200.8 763.1 159.5C770.3 141.5 776.5 116.7 778.6 97.5C781.2 74.3 783 68.8 789.3 65C794.2 62 798.5 61.5 803.6 63.5C813.8 67.4 815.8 75.7 812.1 99.2C806.3 136.3 805.4 243.3 810.6 274C814.5 297.2 822.4 312.5 830.4 312.3C840.3 312 859.6 294.6 873.9 273C886.3 254.4 897.7 230.5 898.5 221.5C899.3 213.4 901.7 202.1 903.5 197.6C907 189.3 916.6 183.9 924.2 186C937.4 189.7 940.1 202.9 932.6 227.2C931.8 229.9 931.4 232 931.8 232C933.3 232 944 222.7 952.2 214.1C962 203.9 969.7 194.1 985 172C1000.7 149.4 1008 143.3 1017.8 144.2C1026.8 145.1 1034 152 1038.1 163.6C1041.1 172.1 1059.4 237.5 1064.5 258C1074.3 297.3 1081.2 337.4 1085.1 378.2L1086.3 390.9L1092.3 385.7C1095.6 382.8 1107.6 370.7 1118.9 358.8C1130.2 346.8 1140.7 336.6 1142.2 335.9C1146.3 334.2 1155.1 335.2 1158.7 337.8C1164.7 342.1 1166.9 352.3 1163.1 358.5C1159.2 364.9 1124.8 400.3 1098.9 424.5L1089.3 433.5L1090.3 462.5C1092.9 537.4 1086.5 601.3 1073.5 631.3C1058.5 665.8 1025 683.6 985.6 677.9ZM1013.3 644.5C1042.5 636.9 1053 610.5 1057 535.5C1058.2 511.7 1058.3 462.7 1057.1 463.2C1056.1 463.5 1028.7 487.2 1007.5 505.9C945.2 561.1 926.7 594.8 944.3 620.7C956.4 638.3 991.1 650.3 1013.3 644.5ZM2535 592.7C2521.1 588.8 2510.3 574.5 2506.4 555.1C2503.9 542.4 2504.9 513.9 2508.4 497.2C2518.9 447.6 2543.9 406 2586.3 367.4L2595.2 359.4L2591.6 343.4C2587.5 325.3 2570.8 263 2570 263C2569.7 263.1 2566.1 267.6 2562 273.2C2542.5 299.3 2525.8 311 2508.1 311C2501.4 311 2499.5 310.6 2494.2 307.9C2485.3 303.5 2477.9 293.7 2476.4 284.2C2475.3 277.1 2476.2 277.3 2455.4 280.4C2434 283.5 2416 287.8 2408.4 291.5C2401.3 295 2396.4 300 2388.1 312.4C2379.6 325 2375.8 328 2368.4 328C2360.1 328 2353.7 322.5 2352.2 314C2351.4 309.4 2351.8 304.1 2354.5 281.5C2357.2 258.1 2356.3 234.5 2352.3 226.7C2345.5 213.3 2301.6 225.3 2278.8 246.8C2264.2 260.6 2258.6 271.7 2243.4 316.9C2238.1 332.7 2234.7 337.1 2226.6 339C2218.9 340.7 2210.6 335.7 2207.4 327.4C2205.9 323.5 2205.8 320.6 2206.4 303.8L2207.1 284.7L2201.2 292.1C2183.7 314.1 2165.8 325.7 2147.9 326.8C2125.2 328.1 2110 315.6 2098.4 286.2C2097.5 284 2096.8 284.6 2088 295.1C2059.2 329.1 2022.9 349.3 1998 345.1C1978.9 342 1965.8 329 1960.3 307.8C1959.3 304.1 1958.3 301 1957.9 301C1957.6 301 1940.5 309.3 1919.9 319.4C1868.4 344.6 1857.5 348.8 1846.5 347.7C1833.2 346.3 1824.3 336.7 1820.4 319.5C1819.4 315.1 1818.7 305 1818.3 292.3L1817.7 272.1L1808.9 289.8C1789.6 328.9 1776 342.5 1756.5 342.5C1749.8 342.5 1747.7 342 1743.4 339.8C1724.8 330.1 1713.3 301 1709.8 255L1709.5 251.5L1707.8 254.6C1705.1 259.6 1694 286.7 1685.5 309C1665.6 361.5 1655.9 375 1637.7 375C1613.7 375 1601.1 342.5 1595.5 266.5C1592.2 221.4 1591.2 212.6 1589.1 209.1C1587.9 207.3 1581.7 211.6 1572.9 220.2C1546.2 246.2 1527.9 278.2 1499.4 348.7C1488.6 375.4 1485.4 385.3 1481.5 403.2C1480.1 409.9 1479.4 411.3 1476 414.4C1467.5 422 1454.3 419.3 1450 409C1447.8 403.7 1451.7 290.1 1455.5 245C1456.3 235.4 1457.3 226.4 1457.6 225.1C1458.1 223 1457.9 222.8 1455.3 223.4C1453.8 223.7 1446.2 224.3 1438.5 224.6C1426.3 225.1 1422.6 224.9 1409.4 222.6C1401 221.2 1392.6 220 1390.6 220C1376.3 220 1369 202.1 1379.2 192.3C1385.4 186.4 1390.7 186 1414 190.2C1434.1 193.7 1461.3 191.2 1462.5 185.6C1462.8 184.4 1463.7 179.2 1464.6 174C1475 111.4 1495.6 53.6 1517 26.6C1533.8 5.5 1552.3 0.8 1565.8 14.1C1573.9 22.1 1576.4 32.4 1575.7 54.5C1573.4 120.4 1544.9 176.5 1498.8 206C1495 208.4 1492 210.6 1492 210.9C1492 211.2 1491.3 217.1 1490.5 224C1488.8 238.5 1486.4 268.3 1485.4 285.5L1484.8 297.5L1495.8 275.5C1511.6 244.1 1523.4 226 1540.2 207C1568.6 175 1593.1 166 1609.7 181.3C1620.6 191.4 1623.7 202.6 1626.5 242.5C1628.5 272.7 1629.8 286.6 1631.6 299.5C1633.2 311.2 1637.7 332 1639 333.3C1640 334.4 1645.8 321.2 1655.5 295.8C1681.3 228.5 1697.1 198.6 1709.7 193.4C1716.5 190.5 1726.5 192.3 1731.8 197.3C1737.8 202.9 1739.6 210.4 1741.5 238.5C1743.9 273.5 1747.2 291.6 1753.5 304.1C1756.5 309.9 1756.7 309.9 1760.8 305.9C1770.6 296.3 1781.9 273.7 1799.4 228.6C1815 188.3 1818.4 182.6 1828.1 180C1836 177.8 1846.2 183.2 1849.5 191.2C1851.9 196.9 1852.4 215.2 1851.3 252.5C1850.3 282.2 1851.1 311.5 1852.8 313.2C1854.2 314.6 1867.2 308.8 1907.4 288.9C1926.6 279.5 1945.9 270.3 1950.4 268.5L1958.4 265.2L1960.6 254.9C1972.5 198.4 2010.9 160.1 2056 159.6C2069.5 159.5 2075.4 160.7 2086.5 166C2098.9 172 2108.5 182.3 2113.1 195C2114.9 200 2115.6 200.8 2120.3 203C2124.5 205 2125.9 206.4 2127.9 210.3L2130.3 215.2L2128 227.1C2122.2 257.2 2130 291.2 2143.6 294.6C2148.1 295.7 2158.5 289.7 2166.9 281.2C2180.9 267.1 2190.1 251.6 2201.6 222.5C2208.6 204.6 2211.3 199.9 2216 197.5C2220.4 195.2 2228.1 195.6 2232 198.3C2239.6 203.4 2241.1 209.1 2240.3 228.5C2240 236.5 2240.1 241.1 2240.7 240.5C2241.2 239.9 2244.1 236.3 2247.2 232.5C2263.3 212.5 2292.1 196.1 2322 190C2350 184.3 2371.6 192.4 2381.3 212.2C2386.7 223.3 2388 229.6 2388.7 247.8C2389 256.7 2389.5 264 2389.7 264C2389.9 264 2392.2 262.9 2394.8 261.6C2406.6 255.6 2442.5 248 2475.7 244.4L2481.9 243.7L2485.6 236.6C2505.6 197.6 2550.5 173.4 2577.2 187.3C2588 192.9 2589.6 196.4 2596.5 230C2598.4 239.1 2602.9 257.3 2606.5 270.5C2612.3 291.7 2621.7 327.7 2623.4 335.2L2624 337.9L2631.8 333.1C2665 312.6 2677.1 310.4 2685.8 323.1C2689.2 328 2688.6 337.2 2684.6 342.4C2681.2 347 2672.9 351.8 2667 352.6C2661.8 353.3 2652.2 358.3 2640 366.7C2630.1 373.5 2630.6 371.3 2633.5 394C2635.7 411.7 2636.1 450.6 2634.2 465C2626.1 525.7 2599.1 573.5 2563.6 590.1C2555.7 593.8 2542.9 595 2535 592.7ZM2551.6 559.3C2562.9 554 2577.1 536.9 2586 517.7C2598.6 490.5 2603.8 461.4 2602.7 423.5C2601.9 396 2602.4 396.7 2591.4 408.3C2571 429.5 2556.2 453.9 2546.5 481.9C2536.2 512 2534.4 546.9 2542.6 559.8C2544.4 562.6 2544.7 562.6 2551.6 559.3ZM2018.1 309.5C2035.4 302.2 2055.4 284.8 2073.4 261.1C2074 260.4 2069.7 262.1 2064 265C2044.4 274.9 2028.3 280.7 2003 287C1996.1 288.7 1990.4 290.2 1990.3 290.4C1990.2 290.5 1990.7 293.6 1991.5 297.4C1993.1 305 1995.8 310.1 1999.2 311.8C2002.6 313.6 2010.8 312.5 2018.1 309.5ZM2518.3 273.1C2519.3 271.9 2519 271.8 2516.1 272.3C2514.3 272.7 2511.7 273 2510.4 273C2508.6 273 2508 273.5 2508 275.3C2508 276.6 2508.3 278 2508.6 278.3C2509.4 279.1 2516.6 275.2 2518.3 273.1ZM2009.2 251.5C2044 241.4 2083 219.4 2083 209.9C2083 200.1 2071.2 192 2057 192C2031.9 192 2007.7 214 1996.4 247.4C1995.1 251.2 1994 254.5 1994 254.7C1994 255.5 1997.8 254.7 2009.2 251.5ZM108.6 242.6C128.9 233 145 219.3 148.2 209C151.1 199.4 152.2 191.8 152.3 181.5C152.3 170.6 151 166.3 146.6 163.4C139.4 158.7 123.7 171.5 114.7 189.5C107.6 203.9 95.5 247 98.7 247C99 247 103.5 245 108.6 242.6ZM2543 236C2546 235.4 2549 234.4 2549.7 233.7C2551.3 232.1 2559.2 216.9 2558.7 216.4C2558.5 216.1 2555.4 216.9 2551.8 218C2543.9 220.4 2535.2 226 2528.2 233.2L2522.9 238.6L2530.2 237.8C2534.2 237.3 2540 236.5 2543 236ZM1516 143.8C1523 133.4 1527.6 124 1532.3 110.5C1538.6 92.2 1543.4 66.5 1542.8 53.4L1542.5 46.5L1538.8 52.2C1528.4 68 1516.5 96.8 1508.5 126C1505.3 137.5 1499.9 160.9 1500 162.7C1500.1 164.3 1510.4 152.2 1516 143.8ZM609.2 141.4C599.1 136.2 597.2 123.5 605.3 115.4C618 102.9 636 108.3 636 124.6C636 137 620.1 146.9 609.2 141.4Z"/></svg></div></a>
+
+  <section>
+    <h1 class="page-h">Camera roll</h1>
+    <div class="snaps">
+      <figure class="snap">
+        <span class="grain"><img src="photos/chicago.jpg" width="750" height="562" alt="The Chicago River lined with glass towers and an old steel bridge under a clear blue sky" loading="lazy" decoding="async"></span>
+        <figcaption>Riverwalk, Chicago</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/night-friends.jpg" width="750" height="1000" alt="Two friends smiling on a street at night under trees strung with lights" loading="lazy" decoding="async"></span>
+        <figcaption>The Boulevard, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/bar.jpg" width="750" height="1000" alt="A plate of chicken and greens and a bowl of crispy noodles on a bar lit in orange" loading="lazy" decoding="async"></span>
+        <figcaption>Thai Diner, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/zhangjiajie-friends.jpg" width="1000" height="1000" alt="Two people at a railing in front of tall sandstone pillars covered in green" loading="lazy" decoding="async"></span>
+        <figcaption>Zhangjiajie, China</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/mythos.jpg" width="1000" height="1000" alt="Six cups of frozen yogurt with pistachio, chocolate and caramel toppings" loading="lazy" decoding="async"></span>
+        <figcaption>Mythos Greek Frozen Yogurt, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/zhangjiajie.jpg" width="1000" height="1000" alt="A pagoda on a forested cliff edge above misty mountains" loading="lazy" decoding="async"></span>
+        <figcaption>Zhangjiajie, China</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/salesforce-park.jpg" width="1000" height="1000" alt="Two people hugging on a path lined with palms below tall glass towers" loading="lazy" decoding="async"></span>
+        <figcaption>Salesforce Park, San Francisco</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/sunset.jpg" width="750" height="1000" alt="A blazing orange sunset streaked across the sky above power lines and a dark field" loading="lazy" decoding="async"></span>
+        <figcaption>Sunset, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/gusto-ferry.jpg" width="750" height="1000" alt="Three friends in matching black hoodies on a ferry deck under a cloudy sky" loading="lazy" decoding="async"></span>
+        <figcaption>San Francisco Bay</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/home.jpg" width="1000" height="1000" alt="Two people holding a small curly-haired dog in front of a house at dusk" loading="lazy" decoding="async"></span>
+        <figcaption>Home</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/gatsby.jpg" width="750" height="1000" alt="The theater's ornate ceiling and stage lit in blue and green" loading="lazy" decoding="async"></span>
+        <figcaption>The Great Gatsby on Broadway, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/green-matcha.jpg" width="750" height="1000" alt="An iced matcha latte on a white table in front of a white-blossomed tree in a cafe" loading="lazy" decoding="async"></span>
+        <figcaption>Rok, Los Angeles</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/stl-art-museum.jpg" width="562" height="1000" alt="The museum's columned stone facade with statues against a deep blue sky" loading="lazy" decoding="async"></span>
+        <figcaption>Art Museum, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/yangmei.jpg" width="750" height="1000" alt="A woven basket full of red bayberries and leaves" loading="lazy" decoding="async"></span>
+        <figcaption>Yangmei Season, Hunan, China</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/forest-park.jpg" width="750" height="1000" alt="Two people looking across the Grand Basin's fountains toward the art museum on the hill" loading="lazy" decoding="async"></span>
+        <figcaption>Forest Park, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/boston.jpg" width="750" height="1000" alt="A wet cobblestone street with a red neon restaurant sign at dusk" loading="lazy" decoding="async"></span>
+        <figcaption>North End, Boston</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/orange-portrait.jpg" width="750" height="1000" alt="A person in an orange embroidered shirt holding a green fruit in golden evening light" loading="lazy" decoding="async"></span>
+        <figcaption>Fort Lauderdale Beach, Florida</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/fishermans-wharf.jpg" width="750" height="995" alt="Boats docked in the harbor under big clouds, with a Ferris wheel and the city behind" loading="lazy" decoding="async"></span>
+        <figcaption>Fisherman's Wharf, San Francisco</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/central-park.jpg" width="1000" height="1000" alt="Three friends sitting on a rock under green trees in a park" loading="lazy" decoding="async"></span>
+        <figcaption>Central Park, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/union-square.jpg" width="750" height="1000" alt="A stained-glass dome above curved balconies in a rotunda" loading="lazy" decoding="async"></span>
+        <figcaption>The Rotunda, San Francisco</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/hudson-yards.jpg" width="750" height="1000" alt="Looking straight up between glowing towers at night" loading="lazy" decoding="async"></span>
+        <figcaption>Hudson Yards, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/peruvian-dinner.jpg" width="750" height="1000" alt="A table of shared dishes: rotisserie chicken with fries, fried rice under an omelet, and three sauces" loading="lazy" decoding="async"></span>
+        <figcaption>Brasas, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/venice-beach.jpg" width="563" height="1000" alt="A wave breaking toward shore at sunset, with mountains on the horizon" loading="lazy" decoding="async"></span>
+        <figcaption>Venice Beach Fishing Pier, Los Angeles</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/marina-city.jpg" width="750" height="563" alt="Two friends on the Riverwalk with the river, a bridge and corncob-shaped towers behind them" loading="lazy" decoding="async"></span>
+        <figcaption>Riverwalk, Chicago</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/golden-gate.jpg" width="750" height="995" alt="Two people hugging at an overlook with the Golden Gate Bridge behind them" loading="lazy" decoding="async"></span>
+        <figcaption>Golden Gate Bridge, San Francisco</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/balboa-park.jpg" width="750" height="1000" alt="A courtyard paved in brightly painted tiles under a blue sky" loading="lazy" decoding="async"></span>
+        <figcaption>Balboa Park, San Diego</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/komeya.jpg" width="750" height="1000" alt="Two layered iced matcha lattes, one over strawberry and one over mango, on a dark counter" loading="lazy" decoding="async"></span>
+        <figcaption>Komeya No Bento, San Francisco</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/hong-kong.jpg" width="750" height="1000" alt="Hong Kong skyline lit up at night under low clouds, reflected in the harbor" loading="lazy" decoding="async"></span>
+        <figcaption>Victoria Harbour at Night, Hong Kong</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/restaurant.jpg" width="750" height="999" alt="A dim restaurant with a brick vaulted ceiling, string lights and a glowing bar" loading="lazy" decoding="async"></span>
+        <figcaption>Torrisi, New York</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/chicago-night.jpg" width="750" height="563" alt="A group of five friends on a bridge at night with lit-up towers behind them" loading="lazy" decoding="async"></span>
+        <figcaption>N. State St. Bridge, Chicago</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/blossoms.jpg" width="750" height="1000" alt="Pink crabapple blossoms on branches against a white sky, with a brick building below" loading="lazy" decoding="async"></span>
+        <figcaption>Pink Crabapple Blossoms, St. Louis</figcaption>
+      </figure>
+      <figure class="snap">
+        <span class="grain"><img src="photos/fenghuang.jpg" width="750" height="562" alt="A person smiling by the river in front of an old town's wooden buildings" loading="lazy" decoding="async"></span>
+        <figcaption>Fenghuang, China</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <div class="reach">
+      <span>Reach me at <a href="mailto:emilyhuang405@gmail.com">emilyhuang405@gmail.com</a></span>
+      <span class="links"><a href="https://www.linkedin.com/in/imemilyhuang/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/imemilyhuang" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/imemilyhuang/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+    <span class="cities">STL · SF · NYC</span>
+  </footer>
+
+</main>
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <div class="viewer-inner">
+    <button type="button" class="close" data-close>Close ×</button>
+    <img id="viewer-img" alt="">
+    <div class="viewer-cap" id="viewer-cap"></div>
+    <div class="viewer-nav">
+      <button type="button" data-step="-1" aria-label="Previous photo">← Prev</button>
+      <button type="button" data-step="1" aria-label="Next photo">Next →</button>
+    </div>
+  </div>
+</dialog>
+<script>
+{
+  const figs = [...document.querySelectorAll('.snap')];
+  const dlg = document.getElementById('viewer');
+  const img = document.getElementById('viewer-img');
+  const cap = document.getElementById('viewer-cap');
+  let cur = 0;
+  const show = i => {
+    cur = (i + figs.length) % figs.length;
+    const src = figs[cur].querySelector('img');
+    img.src = src.src; img.alt = src.alt;
+    cap.textContent = figs[cur].querySelector('figcaption').textContent + '  ·  ' + (cur + 1) + ' / ' + figs.length;
+  };
+  figs.forEach((f, i) => {
+    f.tabIndex = 0; f.setAttribute('role', 'button');
+    f.setAttribute('aria-label', 'Open photo: ' + f.querySelector('figcaption').textContent);
+    f.addEventListener('click', () => { show(i); dlg.showModal(); });
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); dlg.showModal(); } });
+  });
+  dlg.addEventListener('click', e => {
+    const step = e.target.closest('[data-step]');
+    if (step) { show(cur + Number(step.dataset.step)); return; }
+    if (e.target.closest('[data-close]') || e.target !== img) dlg.close();
+  });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  dlg.addEventListener('close', () => figs[cur].focus({ preventScroll: true }));
+}
+</script>
+
+</body>
+</html>
